@@ -39,6 +39,15 @@ window.SITE = {
       cta: { label: "see full work ↗", href: "/work/" },
     },
     {
+      label: "write",
+      page: "/",
+      // lists every published essay from the writings/ folder (newest first).
+      essays: true,
+      description:
+        "essays, observations and unfinished thoughts. a place for things that deserve more than a social post.",
+      cta: null,
+    },
+    {
       label: "videos",
       page: "/videos/",
       inline: "videos",

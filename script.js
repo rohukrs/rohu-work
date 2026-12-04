@@ -92,6 +92,12 @@
     } else {
       panelBody.innerHTML = `<h2 class="panel-title">${esc(m.label)}</h2>` +
         m.description.split("\n").map((line) => `<p class="panel-text">${esc(line)}</p>`).join("");
+      if (m.essays) {
+        const list = window.ESSAYS || [];
+        panelBody.innerHTML += list.length
+          ? `<ul class="essay-list">${list.map((e) => `<li><a href="/${esc(e.slug)}">${esc(e.title)}</a><time datetime="${esc(e.date)}">${esc(e.date)}</time></li>`).join("")}</ul>`
+          : `<p class="panel-text">nothing here yet. check back soon.</p>`;
+      }
     }
 
     panel.hidden = false;
